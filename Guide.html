@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Scan3D · Codex field guide</title>
+<style>
+:root{--ink:#132f32;--muted:#476063;--accent:#086451;--border:#c2d3ce;--mint:#d6f1e3;--bg:#f5f7f4;--orange:#9b491d}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main,footer{width:min(950px,100% - 42px);margin:auto}
+header{padding:50px 0 26px;display:grid;gap:20px;grid-template-columns:1.4fr 1fr;align-items:start}
+.eye,.num,.flag{font:600 13px/1.35 ui-monospace,SFMono-Regular,monospace;letter-spacing:.09em;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.05;letter-spacing:-.045em;max-width:15ch;margin:15px 0}
+h2{font-size:clamp(1.35rem,3.7vw,1.9rem);letter-spacing:-.024em;margin:4px 0;line-height:1.2}
+.intro{font-size:1.06rem;max-width:40ch;color:var(--muted)}
+.intro b{color:var(--ink)}
+.start{border-left:3px solid var(--accent);padding:10px 6px 10px 22px}
+ol{margin:8px 0 0;padding-left:20px}li+li{margin-top:6px}
+a{color:var(--accent);text-underline-offset:.2em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;display:flex;align-items:center;gap:16px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+select,button{font:inherit;padding:9px 14px;min-height:46px;border-radius:9px}
+select{flex:1;min-width:0;width:50%;border:1px solid #789b91;color:var(--ink);background:white;font-size:1rem;text-overflow:ellipsis}
+button{background:var(--accent);color:white;border:0;cursor:pointer;font-weight:600;font-size:.95rem}
+button:hover{background:#084637}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,pre:focus-visible{outline:3px solid #bd5517;outline-offset:3px}
+section{margin:42px 0}
+.description{color:var(--muted);margin:6px 0 20px}
+.one{background:white;border:1px solid var(--border);border-radius:14px;margin:9px 0;scroll-margin-top:97px}
+.one[open]{border-color:#589682}
+summary{list-style:none;padding:18px 20px;display:flex;gap:16px;cursor:pointer;align-items:center;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f1faf4}
+.num{background:#edf5ef;flex-shrink:0;min-width:42px;display:grid;place-content:center;min-height:42px;border-radius:10px;font-size:16px}
+[open] .num{background:var(--mint)}
+.nam{font-size:1.12rem;font-weight:640;line-height:1.3;flex:1}
+.sub,small{display:block;font-size:.88rem;font-weight:450;color:var(--muted);margin-top:6px}
+.arrow{font-size:24px;color:var(--accent);font-weight:400}
+[open] .arrow{font-size:0}
+[open] .arrow:after{content:"−";font-size:24px}
+.inner{padding:0 22px 22px}
+.aim{font-size:1.05rem;font-weight:550;padding-top:14px;border-top:1px solid #e2ebe6}
+.fine{font-size:.92rem;color:var(--muted);margin-top:8px}
+.aside{padding:10px 14px;background:#eff6f2;margin-top:15px;border-radius:6px;font-size:.94rem}
+.turn{margin:18px 0;border:1px solid var(--border);border-radius:12px}
+.copybar{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#ecf4ef;border-radius:12px 12px 0 0;padding:12px 16px}
+h3{font-size:1rem;line-height:1.25}
+pre{white-space:pre-wrap;margin:0;padding:18px;font:400 .96rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;user-select:text;cursor:text}
+.manual{border-left:3px solid #be6529;padding-left:16px}
+.manual b{color:var(--orange)}
+.manual p{margin-top:3px}
+footer{padding:8px 0 60px;color:var(--muted)}
+footer p{margin-top:16px}
+#feedback{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#132f32;color:white;z-index:10;padding:14px 22px;max-width:90%;width:max-content;border-radius:12px;pointer-events:none}
+#feedback:empty{display:none}
+@media(max-width:710px){header{grid-template-columns:1fr;padding-top:30px}.start{padding-left:14px}.one{scroll-margin-top:88px}summary{padding:14px 12px;gap:10px}.inner{padding:0 12px 16px}.copybar,pre{padding:12px}.copybar{flex-wrap:wrap}main,footer{width:calc(100% - 28px)}nav{gap:8px}nav label{display:none}nav a{font-size:.93rem}.nam{font-size:1rem}.num{min-width:36px;min-height:36px;font-size:.9rem}.intro{max-width:unset}h1{font-size:2.4rem}}
+@media(max-height:480px){nav{position:static}}
+@media(prefers-contrast:more){:root{--border:#37514f;--ink:black;--muted:#192b2b}}
+@media print{nav,button,.arrow,#feedback{display:none}details>*,details:not([open])>*,details::details-content{display:block!important;content-visibility:visible}header{padding-top:0}body{background:white;font-size:11pt}h2,summary,.copybar{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<span class="eye">SCAN3D &nbsp; / &nbsp; iPHONE PROJECT</span>
+<h1>Build your scanner</h1>
+<p class="intro">Start with a room on a regular iPhone. Add LiDAR when you can compare the two results. <b>19 core steps</b> and <b>4 optional experiments</b>.</p>
+</div>
+<div class="start">
+<b>Start with step 00</b>
+<ol>
+<li>Open the extracted Scan3D folder in Codex, separate from Weft.</li>
+<li>Choose the model, effort and mode shown. Copy one prompt, paste it in Codex and review the result.</li>
+<li>Before step 02, open Xcode and complete its first-run setup. <a href="START-HERE.md">Setup and model choices</a></li>
+</ol>
+</div>
+</header>
+<nav aria-label="Find a prompt"><label for="jump"><b>Jump to</b></label><select aria-label="Jump to a step" id="jump"><option value="">Choose a step</option><optgroup label="Set up and test the flow"><option value="s00">00 · Check this Mac and agree the first milestone</option><option value="s01">01 · Design the fastest useful room scan</option><option value="s02">02 · Create the native iPhone project</option><option value="s03">03 · Make the scanning flow usable without sensors</option></optgroup><optgroup label="Finish a room on a regular iPhone"><option value="s04">04 · Connect the camera and motion sensors</option><option value="s05">05 · Trace and measure a real room in Basic mode</option><option value="s06">06 · Choose the next useful viewpoint locally</option><option value="s07">07 · Guide movement, aim and capture in AR</option><option value="s08">08 · Save, edit and reopen a useful room</option><option value="s09">09 · Decide whether the Basic room flow works</option></optgroup><optgroup label="Add LiDAR and compare times"><option value="s10">10 · Add the LiDAR path on supported phones</option><option value="s11">11 · Tune speed and the decision to finish</option></optgroup><optgroup label="Build and check 3D models"><option value="s12">12 · Scan an object with an adaptive outline</option><option value="s13">13 · Prove shape and scale without LiDAR</option><option value="s14">14 · Turn real observations into a textured model</option><option value="s15">15 · Use Apple Object Capture where available</option><option value="s16">16 · Reconstruct a visible exterior</option><option value="s17">17 · Return later and improve one area</option><option value="s18">18 · Audit the full experience before a beta</option></optgroup><optgroup label="Optional experiments"><option value="s19">19 · Test whether echoes actually help</option><option value="s20">20 · Test a separate lighting pass</option><option value="s21">21 · Benchmark local AI against simple rules</option><option value="s22">22 · Explore external radio sensing separately</option></optgroup></select><a href="prompts/Help.md">If stuck</a></nav>
+<noscript>Open a step and select its prompt text to copy manually. All the numbered files are also in the prompts folder.</noscript>
+<section><span class="eye">00–03 &nbsp; / &nbsp; PART 1</span><h2>Set up and test the flow</h2><p class="description">Make the demo clear before granting camera access.</p><details id="s00" class="one" open>
+    <summary><span class="num">00</span><span class="nam">Check this Mac and agree the first milestone<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan only</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Confirm what we can build and which checks need an iPhone.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;None<br><b>Design focus</b> &nbsp;intent, specify</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p00-1" aria-label="Copy step 00, Plan prompt">Copy prompt</button></div>
+        <pre id="p00-1" tabindex="0">Step 00 · Check this Mac and agree the first milestone. Read-only. Make no changes.
+
+Follow AGENTS.md and read docs/Status.md. Read docs/Product.md and the Mac setup section of START-HERE.md. Audit this extracted Scan3D folder and the available toolchain. No files may change. Detect an unrelated project or parent instructions. Stop if the root is the Weft app or any existing unrelated codebase. Check Xcode, selected developer directory, first launch, SDKs and available simulator destinations using the check sequence in START-HERE.md with a process-local developer directory. If first launch is blocked, skip unavailable SDK or simulator commands. Report each command that could not run. No licence acceptance, installs, account changes or device pairing.
+
+Recommend the minimum iOS version, initial target layout and smallest end-to-end slice. Start with an ordinary iPhone, four manually confirmed floor corners and a visible, editable scaled room outline. Identify what AR tracking supplies and what still needs confirmation. Sketch the separate LiDAR path, a fake capture source for UI tests, the hard limits of photo reconstruction and the five most likely failure cases. Explain any tradeoff in ordinary language.
+
+Return a compact capability matrix, a file map, the first three build checkpoints, test commands and a short handoff for step 01. Label assumptions and list only material unresolved decisions. Do not initialise a project or run step 01. Stop after answering.</pre></div><div class="manual"><b>Check in person</b><p>Review Xcode terms yourself if prompted. Check whether you have access to a non-LiDAR iPhone and a LiDAR device. Missing hardware can be recorded as pending.</p></div></div></details><details id="s01" class="one" >
+    <summary><span class="num">01</span><span class="nam">Design the fastest useful room scan<span class="sub">GPT-6.2 Sol · Medium &nbsp; / &nbsp; UX document</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Decide what the user sees before implementing the camera.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;00<br><b>Design focus</b> &nbsp;journey, wireframe, articulate, include, fortify</p><div class="turn"><div class="copybar"><h3><span>Write UX brief</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p01-1" aria-label="Copy step 01, Write UX brief prompt">Copy prompt</button></div>
+        <pre id="p01-1" tabindex="0">Step 01 · Design the fastest useful room scan. Design documents only.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Produce docs/Flow.md using the step 00 handoff, docs/Product.md, the UX requirements and relevant available Intent design guidance. Apply docs/UX.md directly if no external skills are installed. Include a simple SwiftUI screen specification with standard iOS text styles, spacing, contrast in bright and dark scenes and clear control states. Include a one-handed journey from first launch to a saved room and one from a saved room to a local correction. Design two low-fidelity alternatives for movement guidance, compare them on walking, attention, reach and safe recovery, then recommend one. Use a generous position zone plus a separate aiming cue, shown one at a time.
+
+Specify screen hierarchy, real button labels, a single primary action per state, focus order and exact recovery copy. Cover no camera, no LiDAR, seated use, occlusion, reflective glass, low light, lost tracking, denied microphone, interruption, insufficient storage and a user who chooses to finish early. Record product decisions, planned test tasks and how to tell whether the interface saved effort. No app code or new dependencies.
+
+Walk through a small room, an unreachable corner and an interrupted scan on paper. For each path identify the next action, preserved data, exit and result. The shortest useful path works without a sign-in, sound, upload or tutorial. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Read the cues aloud. Check that they make sense when looking away from the screen. Treat untested ideas as hypotheses.</p></div></div></details><details id="s02" class="one" >
+    <summary><span class="num">02</span><span class="nam">Create the native iPhone project<span class="sub">GPT-6.2 Sol · Medium &nbsp; / &nbsp; Build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Get a small, testable SwiftUI app running in the simulator.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;01<br><b>Design focus</b> &nbsp;specify</p><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p02-1" aria-label="Copy step 02, Build prompt">Copy prompt</button></div>
+        <pre id="p02-1" tabindex="0">Step 02 · Create the native iPhone project. Implement only this step.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Inside this project root, make a minimal native SwiftUI iPhone project called Scan3D with a shared scheme, unit and UI test targets and a pure Swift geometry layer. Prefer iOS 17 as the base if reasonable for the available SDK. Guard newer features. Use built-in Apple frameworks. Choose a reproducible local project setup, with no package-manager installation, network downloads, personal signing changes or credentials. Keep generated data out of the repo.
+
+Build a working home screen with New scan, saved projects and a labelled demo entry available only in development. Add a device capability abstraction and injectable synthetic capture input. Keep the camera inactive until a real scan is requested. Provide explicit camera-purpose copy when needed. If the Xcode licence or SDK blocks execution, report it and preserve independently verifiable work.
+
+Discover the installed simulator and scheme, build and run the smoke tests. Include the exact working commands in docs/Runbook.md. Test empty library, fixture library and opening a project. Record compilation and launch separately. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Open the app on a small and large iPhone simulator. Confirm the initial screen is clear and requests no permission on launch.</p></div></div></details><details id="s03" class="one" >
+    <summary><span class="num">03</span><span class="nam">Make the scanning flow usable without sensors<span class="sub">GPT-6.2 Sol · Medium &nbsp; / &nbsp; Build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Exercise the experience with deterministic replays before real camera access.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;02<br><b>Design focus</b> &nbsp;wireframe, articulate, fortify, include</p><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p03-1" aria-label="Copy step 03, Build prompt">Copy prompt</button></div>
+        <pre id="p03-1" tabindex="0">Step 03 · Make the scanning flow usable without sensors. Implement only this step.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Implement the room flow in SwiftUI from docs/Flow.md behind a scripted capture source. Model ready, requesting permission, finding floor, capturing, paused, tracking lost, partial review, editing, saving, saved and recoverable failure. Show one instruction at a time and keep the centre open. Include Pause, Skip, Finish, Resume, Undo and save-partial paths. Reuse the real UI in replay. Label demo data clearly and exclude it from production measurement records.
+
+Use native typography, adaptive layouts, accessible names and order, optional haptics and reduced motion. Keep controls within safe areas and use a minimum 44 pt primary hit target. Use the concrete four-corner replay in docs/UX.md as a test fixture. Define a minimal set of styles for observed, target, waiting and uncertain states, each legible without colour. Keep Finish within reach. Build deterministic replays of a successful scan, a missing corner, permission denial, a no-movement user and an interruption. Let the user undo the last action and keep useful work. Avoid modal chains, pointless walkthroughs, unearned completion and decorative dashboards.
+
+Test each transition and a repeat tap on Save. Run UI tests at a compact width and an accessibility text size. Attach or describe snapshots of guidance, recovery and review. Keep human evaluation outstanding. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Try the whole demo with VoiceOver, large type and reduced motion. Check the next action and Finish are easy to find with one hand.</p></div></div></details></section><section><span class="eye">04–09 &nbsp; / &nbsp; PART 2</span><h2>Finish a room on a regular iPhone</h2><p class="description">Save a scaled layout, fix a corner and reopen it on a regular iPhone.</p><details id="s04" class="one" >
+    <summary><span class="num">04</span><span class="nam">Connect the camera and motion sensors<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Create a reliable, bounded stream of observations on standard iPhones.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;03<br><b>Design focus</b> &nbsp;fortify</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p04-1" aria-label="Copy step 04, Plan prompt">Copy prompt</button></div>
+        <pre id="p04-1" tabindex="0">Step 04 · Connect the camera and motion sensors. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/04.md for requirements only. Inspect the relevant files and existing tests. Resolve the coordinate-system contract, camera ownership, retention budget and interruption rules. Compare the simplest viable frame sources. List SDK checks needed before implementing.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p04-2" aria-label="Copy step 04, Build prompt">Copy prompt</button></div>
+        <pre id="p04-2" tabindex="0">Step 04 · Connect the camera and motion sensors. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Design and implement a single owner of the live camera session. Use ARKit world tracking when supported. Request only camera access and only after Start. Expose the same observation contract to live and replay sources. Capture timestamp, pose, intrinsics, orientation, image transform, tracking quality, optional depth quality and an image reference only when needed. Document units, axes, image orientation and each transform direction. Gate world tracking, RoomPlan, scene depth, mesh support and photogrammetry separately.
+
+Bound retained frames, drop stale work, downsample previews and keep heavy work away from the main actor. Suspend camera work on backgrounding, protect drafts and release it on exit. Offer a useful tracking-unavailable path and manual measurements. Handle denial, revocation, interruptions and relocalisation timeout. No raw video archive, microphone, model download or upload.
+
+Test frame conversion with at least two orientations, a known 3D point and a failed pose. Simulate pressure, denial, pause, cancellation and stale callbacks. Verify no duplicate camera owners or writes after cancellation. Report what only hardware can establish. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Run on an ordinary iPhone. Grant and deny the camera, interrupt with app switching, then resume. Check that guidance aligns after orientation and the camera stops on exit.</p></div></div></details><details id="s05" class="one" >
+    <summary><span class="num">05</span><span class="nam">Trace and measure a real room in Basic mode<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Produce trustworthy geometry from an ordinary iPhone first.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;04<br><b>Design focus</b> &nbsp;journey, include</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p05-1" aria-label="Copy step 05, Plan prompt">Copy prompt</button></div>
+        <pre id="p05-1" tabindex="0">Step 05 · Trace and measure a real room in Basic mode. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/05.md for requirements only. Inspect the relevant files and existing tests. Choose an observable floor origin, raycast failure policy and reversible calibration strategy. Explain how drift, missing dimensions and an unclosed loop will appear.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p05-2" aria-label="Copy step 05, Build prompt">Copy prompt</button></div>
+        <pre id="p05-2" tabindex="0">Step 05 · Trace and measure a real room in Basic mode. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Implement guided floor capture using stable raycasts against detected planes and explicit corner confirmation. Fit the floor plane, keep real-world metres, project corners into a room-local 2D system and save the transform. Support editing, undo, arbitrary simple polygons and a deliberate close-loop action. Reject duplicate, intersecting or degenerate outlines. Show the gap before closing. Never silently snap the room rectangular.
+
+Allow manual drawing and measured lengths when tracking is weak. Support a known reference length with a reversible scale change and a second held-out distance. Show AR-derived dimensions as estimates. Let the user enter a ceiling height and mark an opening with an offset, width, sill and height on a selected wall. Validate bounds and support undo. Keep missing height or openings unknown until confirmed. Show the resulting 2D plan with editable dimensions, floor area and an explicit incomplete state. Support Quick geometry without LiDAR, microphone or a paid service.
+
+Test a 3 × 4 m rectangle of area 12 m² and perimeter 14 m, a concave L of area 7 m² using (0,0),(4,0),(4,1),(1,1),(1,4),(0,4), rotation, reversed winding, recalibration, failed raycast and a bow-tie polygon. Never count a scale reference as independent validation. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Compare a room with tape readings on a standard iPhone. Keep the reference wall and at least one check wall separate. Test a white wall and a partly hidden corner.</p></div></div></details><details id="s06" class="one" >
+    <summary><span class="num">06</span><span class="nam">Choose the next useful viewpoint locally<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Make every extra movement earn its place.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;05<br><b>Design focus</b> &nbsp;measure, journey</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p06-1" aria-label="Copy step 06, Plan prompt">Copy prompt</button></div>
+        <pre id="p06-1" tabindex="0">Step 06 · Choose the next useful viewpoint locally. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/06.md for requirements only. Inspect the relevant files and existing tests. Define a surface ledger, unit-normalised scoring inputs, stopping policy and how the same code treats Basic and depth-assisted observations. Give examples with expected rankings.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p06-2" aria-label="Copy step 06, Build prompt">Copy prompt</button></div>
+        <pre id="p06-2" tabindex="0">Step 06 · Choose the next useful viewpoint locally. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Implement a deterministic next-best-view engine as a pure module. Separate required structure from optional detail for each capture goal. Track evidence by surface or boundary and distinguish unknown, partial, supported, user-confirmed and skipped. Use actual viewpoint change, sharpness, tracking, overlap and visibility. Reject blurry duplicates. A turn in place may add coverage but does not create a stereo baseline. Count one source observation only once.
+
+Generate a small set of nearby candidates plus stay-put, manual and finish options. Prioritise a missing boundary or doorway over texture. Score expected new evidence, useful angle and distance to move. Penalise repeats. Exclude unclear, inaccessible or unsafe routes before scoring. Use hysteresis, an attempt cap and a no-progress timeout. Follow docs/Guidance.md. Handle partial success and budget expiry without fabricating a score.
+
+Test selection, deterministic ties, repeat frames, rotation-only, opposite viewpoints, a sofa blocking a corner, poor tracking, skipped patches and a fully observed room. Assert a second unhelpful retry leads to manual or finish and optional texture never blocks a floor plan. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Replay a furnished room with an unreachable patch. Check how many suggestions actually improve the model and how long users spend following them.</p></div></div></details><details id="s07" class="one" >
+    <summary><span class="num">07</span><span class="nam">Guide movement, aim and capture in AR<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Turn the geometry engine into calm, practical coaching.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;06<br><b>Design focus</b> &nbsp;articulate, include, fortify</p><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p07-1" aria-label="Copy step 07, Build prompt">Copy prompt</button></div>
+        <pre id="p07-1" tabindex="0">Step 07 · Guide movement, aim and capture in AR. Implement only this step.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Connect the observation stream and viewpoint decision to SwiftUI and RealityKit. Introduce a sketch of the visible target, then establish depth through movement or reliable depth. Distinguish a place to move the phone from where to aim it. If a usable floor and a reachable nearby position are known, draw a broad floor zone. Otherwise show a screen-relative cue or a manual option. Never treat an overlay as a safe route. Prefer a small sideways movement to asking someone to walk backwards.
+
+Only show the framing cue when relevant. Lock a suggestion briefly to prevent jitter. Use one short cue, a shape or pattern, accessible text and optional haptic confirmation. Auto-save one useful view when stable, sharp and sufficiently different. Provide a shutter and Skip. Pause guidance when tracking is unreliable. Start with Standard and a visible early exit. Expose Quick and Detailed only once they change the requested evidence. Mirror all cues in a stationary alternative.
+
+Test movement versus rotation, in-zone but blurred, correct aim from the wrong position, stale target, repeated entry, manual shutter, reduced motion, a seated user and tracking lost between approval and capture. Verify no repeated haptics or duplicate frames. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Check overlay drift, cue legibility over light and dark scenes, physical reach and safe skipping. Test with VoiceOver without continuous announcements.</p></div></div></details><details id="s08" class="one" >
+    <summary><span class="num">08</span><span class="nam">Save, edit and reopen a useful room<span class="sub">GPT-6.2 Sol · Medium &nbsp; / &nbsp; Build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Finish one complete room scan before adding more sensors.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;07<br><b>Design focus</b> &nbsp;journey, fortify, specify</p><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p08-1" aria-label="Copy step 08, Build prompt">Copy prompt</button></div>
+        <pre id="p08-1" tabindex="0">Step 08 · Save, edit and reopen a useful room. Implement only this step.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Persist a versioned project in app-private storage. Write a new revision atomically, recover after failure and preserve the previous valid one. Keep a sparse model of walls, measured floor outline, height, door and window openings, observations and provenance. Build a real 3D room preview from accepted geometry. Request a height or show a flat plan when missing. Make edits reversible and keep measured and estimated quantities distinct.
+
+Allow review, renaming, reopening and user-controlled deletion with recovery or confirmation. Export a dimensioned 2D PDF and portable JSON with explicit units. Avoid exporting source images, unneeded camera poses or location metadata by default. Offer Finish now and Improve later with specific optional gaps. Provide a usable result before optional processing. Match earlier replays and protect actual scans from demo data.
+
+Test a full save, close, relaunch, edit, undo, export and reimport JSON round trip. Check cancelled saves, interrupted writes, double taps, low storage, corrupted data and units. Compare a known plan with the rendered 3D bounds and the PDF dimensions. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>On an ordinary phone in aeroplane mode, scan one room, finish, reopen after termination, correct a corner and inspect exported measurements.</p></div></div></details><details id="s09" class="one" >
+    <summary><span class="num">09</span><span class="nam">Decide whether the Basic room flow works<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Fresh chat · Review</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Find the largest obstacle to a quick, useful scan.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;08<br><b>Design focus</b> &nbsp;evaluate, measure, include</p><div class="turn"><div class="copybar"><h3><span>Review</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p09-1" aria-label="Copy step 09, Review prompt">Copy prompt</button></div>
+        <pre id="p09-1" tabindex="0">Step 09 · Decide whether the Basic room flow works. Review only, in a fresh chat.
+
+Follow AGENTS.md and read docs/Status.md. Use docs/Testing.md and docs/UX.md. Audit the existing room path and the recorded evidence. Compare the delivered behaviour against the brief. Re-run tests when available. Review the actual changes, including untracked source in a newly created project. Trace one successful journey and one recovery attempt. Verify Basic with explicit depth and RoomPlan inputs disabled, no microphone permission, no network access and no cloud inference.
+
+Use actual run records only. Report time to useful plan, separate processing time, repeated prompts, held-out wall error, failed scans, skipped checks and lost work. Group results by handset and room. Identify if the app can say Ready while required geometry is missing. Distinguish a simulator pass from a real-world pass. Provide a prioritised fix prompt for each blocking issue.
+
+Write only docs/Reviews/09.md and the status entry. Give a decision of ready to test, fix first or evidence missing. Run the smallest repeatable check for each suspected defect. Do not change application code or relax criteria. Record outstanding human checks as MANUAL. Stop here.</pre></div><div class="manual"><b>Check in person</b><p>Use docs/Field-runs.csv for at least one simple and one cluttered room. Do a second attempt on each without coaching. Missing hardware remains pending.</p></div></div></details></section><section><span class="eye">10–11 &nbsp; / &nbsp; PART 3</span><h2>Add LiDAR and compare times</h2><p class="description">Compare Basic and Auto in the same room. Time the walk and the wait separately.</p><details id="s10" class="one" >
+    <summary><span class="num">10</span><span class="nam">Add the LiDAR path on supported phones<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Use depth when reliable while preserving the same controls and outputs.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;09<br><b>Design focus</b> &nbsp;transpose, fortify</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p10-1" aria-label="Copy step 10, Plan prompt">Copy prompt</button></div>
+        <pre id="p10-1" tabindex="0">Step 10 · Add the LiDAR path on supported phones. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/10.md for requirements only. Inspect the relevant files and existing tests. Verify actual SDK support and session ownership. Plan a shared geometry adapter, confidence policy, fallback without data loss and a paired control on the same Pro.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p10-2" aria-label="Copy step 10, Build prompt">Copy prompt</button></div>
+        <pre id="p10-2" tabindex="0">Step 10 · Add the LiDAR path on supported phones. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Add automatic capability selection and an explicit Use camera only override. For Basic, turn off optional depth APIs and do not consume LiDAR data. Avoid claiming to control the system’s internal tracking sensors. Check RoomCaptureSession.isSupported separately from scene-depth semantics, scene reconstruction and object APIs. Use RoomPlan for architectural structure on compatible hardware. Convert walls, windows, doors and furniture bounds into the same editable room representation, retaining confidence, source, units and transforms. Furniture bounds are placeholders for shape. Avoid duplicate capture sessions and double coaching.
+
+Use ARKit depth and its quality map where available in a verified session configuration. If the installed SDK does not expose the needed depth during RoomPlan, keep the paths separate and explain the choice. Filter weak returns, especially glass and mirrors. If depth support fails, preserve progress, verify coordinate continuity or offer a separate Basic pass. Never combine different origins without alignment.
+
+Replay all capability combinations, including RoomPlan unavailable, poor depth, session interrupted and camera-only override. Test transformed wall geometry, openings on the correct parent, unknown object classes and rejection of bad depth. Re-run every Basic test. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Scan the same room in Basic on a real standard phone, forced Basic on a Pro and Auto on a LiDAR Pro. Compare time, manual corrections and independently measured errors.</p></div></div></details><details id="s11" class="one" >
+    <summary><span class="num">11</span><span class="nam">Tune speed and the decision to finish<span class="sub">GPT-6.2 Sol · Medium &nbsp; / &nbsp; Build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Stop when the chosen job is complete and make remaining work optional.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;10<br><b>Design focus</b> &nbsp;measure, evaluate</p><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p11-1" aria-label="Copy step 11, Build prompt">Copy prompt</button></div>
+        <pre id="p11-1" tabindex="0">Step 11 · Tune speed and the decision to finish. Implement only this step.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Instrument local timings for start, first useful result, capture end, save and later refinement. Keep performance counters local with no raw images or personal identifiers in logs. Expose the quality choices when they affect the result. Compare Quick layout, Standard room and Detailed surfaces against docs/Testing.md. Define the minimum useful result for each goal. Add transparent feedback such as ‘Room outline ready’ or ‘One corner needs a check’. Remove arbitrary completeness percentages.
+
+Run the same replay with guidance on and with a simple sweep baseline. Measure rescan prompts per useful gain, duplicate frame rejection, queue length and finish reliability. Add a bounded cleanup pass for important gaps. Stop automatic retries when the time or no-progress rule is met. Offer early partial save. Under pressure, defer optional detail before degrading the controls.
+
+Test all modes with empty, weak, normal and abundant evidence. Verify optional content never traps the user, timeouts do not fake success and performance logs exclude scan content. Show the same workload before and after. Label device timings unknown unless measured. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>On both device classes, run timed trials with at least one novice. Check heat, UI responsiveness, whether prompts help and when users feel finished.</p></div></div></details></section><section><span class="eye">12–18 &nbsp; / &nbsp; PART 4</span><h2>Build and check 3D models</h2><p class="description">Check a real object, a visible exterior and a saved detail scan before enabling each feature.</p><details id="s12" class="one" >
+    <summary><span class="num">12</span><span class="nam">Scan an object with an adaptive outline<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Guide an orbit with useful views, even without LiDAR.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;11<br><b>Design focus</b> &nbsp;wireframe, journey, include</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p12-1" aria-label="Copy step 12, Plan prompt">Copy prompt</button></div>
+        <pre id="p12-1" tabindex="0">Step 12 · Scan an object with an adaptive outline. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/12.md for requirements only. Inspect the relevant files and existing tests. Compare screen-space framing and projected target views. Set observability requirements for a reliable outline, choose a coverage representation and define the local capture format used by steps 13–16.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p12-2" aria-label="Copy step 12, Build prompt">Copy prompt</button></div>
+        <pre id="p12-2" tabindex="0">Step 12 · Scan an object with an adaptive outline. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Add Object as a capture goal. Let the user tap a subject. Use a compatible on-device Vision mask when practical and provide a resizable selection box when detection fails. An initial silhouette is only a 2D selection. Establish the approximate 3D bounds from several overlapping views, a support plane, explicit user adjustment or trustworthy depth. Do not imply the back was observed.
+
+Represent coverage in azimuth and elevation around the object. After sufficient evidence, project current bounds or a simplified outline into the next camera pose. Offer a generous position zone, then an aim cue, then an automatic capture with undo. Keep the object stationary. Record selected sharp images, camera intrinsics, poses, timestamps, transforms and optional scale reference. Handle too-close focus, clipped edges, reflective materials, an inaccessible back and a manual trigger.
+
+Test a first image with unknown depth, a cuboid viewed from opposite sides, a partial orbit, a tracked subject leaving frame, repeated front views and unreachable segments. Reopen the captured set and verify image-to-pose alignment. Do not report a finished mesh yet. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Capture a textured box and a mug. Compare the projected outline with a simple framing bracket. Test seated use and a subject close to a wall.</p></div></div></details><details id="s13" class="one" >
+    <summary><span class="num">13</span><span class="nam">Prove shape and scale without LiDAR<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Check that ordinary phones can recover actual geometry before polishing it.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;12<br><b>Design focus</b> &nbsp;measure</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p13-1" aria-label="Copy step 13, Plan prompt">Copy prompt</button></div>
+        <pre id="p13-1" tabindex="0">Step 13 · Prove shape and scale without LiDAR. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/13.md for requirements only. Inspect the relevant files and existing tests. Choose a bounded multi-view approach for the installed SDK. Define what counts as usable geometry, how to retain scale, a small benchmark and what result would justify a companion Mac path.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build 1 · known scene</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p13-2" aria-label="Copy step 13, Build 1 · known scene prompt">Copy prompt</button></div>
+        <pre id="p13-2" tabindex="0">Step 13 · Prove shape and scale without LiDAR. First checkpoint only.
+
+Follow AGENTS.md and read docs/Status.md. Use the preceding plan. Build a bounded camera-only reconstruction proof in the pure geometry layer using a static, textured object. Start with calibrated synthetic camera poses, a box with known coordinates and simulated image matches. Implement coordinate conversion, triangulation, rejection of outliers and low parallax, scale status and reprojection error. Keep the camera and dense reconstruction out of this checkpoint.
+
+Test known coordinates and scale, pure rotation, near-parallel rays, a deliberate outlier, missing scale and reversed camera conventions. Compare to the expected geometry. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="turn"><div class="copybar"><h3><span>Build 2 · captured photos</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p13-3" aria-label="Copy step 13, Build 2 · captured photos prompt">Copy prompt</button></div>
+        <pre id="p13-3" tabindex="0">Step 13 · Prove shape and scale without LiDAR. Second checkpoint only.
+
+Follow AGENTS.md and read docs/Status.md. Check the known-scene results before connecting real observations. Build a bounded camera-only reconstruction proof in the pure geometry layer using a static, textured object. Start with a synthetic fixture and known camera intrinsics and poses, then use the Basic capture format. Establish consistent photo coordinates and lens calibration. Match observed features across views, triangulate points, reject inconsistent or nearly parallel rays and report reprojection residuals. Prefer existing system functionality where verified. Do not assume Apple&#x27;s native iOS photogrammetry works on a standard phone.
+
+Align scale to the tracked path or a user-supplied measured reference. Keep an independent check dimension. Reject moving scenes, low parallax and unreliable scale with a recovery cue. Provide a sparse point preview with clearly marked gaps. Benchmark runtime and memory on a bounded batch. If new dependencies would be essential, present the precise missing capability, licences and alternatives before adding one.
+
+With known fixtures compare reconstructed coordinates, scale and reprojection to ground truth. Test an outlier, repeated texture, pure rotation, known baseline, missing scale and mixed camera conventions. Preserve images and metadata after failed processing. A point cloud is only a proof milestone. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Run on a real non-LiDAR iPhone with one matte box and one shiny object. Report held-out length errors and capture time separately from calculation time.</p></div></div></details><details id="s14" class="one" >
+    <summary><span class="num">14</span><span class="nam">Turn real observations into a textured model<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Create an inspectable Basic object model with honest gaps.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;13<br><b>Design focus</b> &nbsp;fortify, specify</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p14-1" aria-label="Copy step 14, Plan prompt">Copy prompt</button></div>
+        <pre id="p14-1" tabindex="0">Step 14 · Turn real observations into a textured model. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/14.md for requirements only. Inspect the relevant files and existing tests. Decide how to obtain dense depth, fuse views and export valid geometry within memory limits. Split into a geometry checkpoint and a texture checkpoint. Explicitly separate a successful phone path from optional Mac processing.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build 1 · surface</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p14-2" aria-label="Copy step 14, Build 1 · surface prompt">Copy prompt</button></div>
+        <pre id="p14-2" tabindex="0">Step 14 · Turn real observations into a textured model. First checkpoint only.
+
+Follow AGENTS.md and read docs/Status.md. Follow the preceding plan. Verify that the sparse reconstruction can be tested before attempting dense geometry. Use the validated Basic geometry and calibrated views to reconstruct a small object. Start with bounded multi-view depth estimates on supported image patches, cross-check independent views, fuse consistent surfaces, build triangles without bridging depth discontinuities and preview untextured surfaces. Preserve known scale. Show partial coverage as gaps. Keep estimated or optional smoothing separate from measurement geometry. Add a cancellable operation and memory limits. Skip texture and export in this checkpoint.
+
+Use a synthetic two-plane scene with an occlusion and a box with a hidden back. Check actual dimensions, winding, discontinuities and holes. Reject false bridges or an invented rear face. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="turn"><div class="copybar"><h3><span>Build 2 · texture and export</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p14-3" aria-label="Copy step 14, Build 2 · texture and export prompt">Copy prompt</button></div>
+        <pre id="p14-3" tabindex="0">Step 14 · Turn real observations into a textured model. Second checkpoint only.
+
+Follow AGENTS.md and read docs/Status.md. Check the geometry checkpoint on the same fixtures first. Select textures from sharp, unoccluded views, map them onto the validated surface, preserve scale and flag unmapped areas. Implement cancellable background work with memory and thermal limits, checkpointing, retry and an interactive preview. Support rotation, zoom, gap inspection and an interoperable mesh export such as OBJ with MTL and textures packaged together, explicit units and no source metadata. Validate orientation and scale by reading the export back. If the on-device route cannot meet the budget, expose the capture bundle and partial preview honestly. Deliver a measured decision before expanding to large scenes.
+
+Run a synthetic two-plane scene with an occlusion and a box with a hidden back. Check known dimensions, triangle winding, texture registration, holes, memory pressure and cancellation. Fail the full Basic object milestone if only photos, a sparse cloud or an invented rear face are available. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Inspect a textured item and a smooth item on a standard iPhone. Compare one real dimension and open the exported model in an independent viewer.</p></div></div></details><details id="s15" class="one" >
+    <summary><span class="num">15</span><span class="nam">Use Apple Object Capture where available<span class="sub">GPT-6.2 Sol · Medium &nbsp; / &nbsp; Build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Offer higher-detail processing without creating a second app experience.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;12, 13 and a recorded 14 outcome<br><b>Design focus</b> &nbsp;transpose, fortify</p><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p15-1" aria-label="Copy step 15, Build prompt">Copy prompt</button></div>
+        <pre id="p15-1" tabindex="0">Step 15 · Use Apple Object Capture where available. Implement only this step.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Check iOS availability and ObjectCaptureSession.isSupported and PhotogrammetrySession.isSupported separately. Use supported RealityKit capture or reconstruction when it benefits the object workflow. Prefer passing compatible image sets through a shared format where validated. Where a native guided session is required, transition deliberately and avoid concurrent camera owners. Import the result into the same project review, with real scale validation and an exportable USDZ where supported.
+
+Handle no support, insufficient photo overlap, interrupted processing, insufficient space, cancellation and thermal limits. Keep Basic available on all capable phones. Define a user-initiated Mac handoff bundle for heavier work, including version, known units and checks. Present a Mac handoff as an export unless a compatible importer actually exists. Keep cloud services off.
+
+Exercise supported and unsupported capability branches with fakes. Validate USDZ file loading, orientation and measured bounds. Compare exactly the same images where possible and otherwise disclose the differences. Ensure no device name is used as a capability gate. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Scan the same object in both paths on a supported Pro. Inspect at least one difficult item and cancel a reconstruction before retrying.</p></div></div></details><details id="s16" class="one" >
+    <summary><span class="num">16</span><span class="nam">Reconstruct a visible exterior<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Extend the same scan beyond useful depth range without implying unseen geometry.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;14, 15 or a verified alternative reconstruction path<br><b>Design focus</b> &nbsp;journey, fortify</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p16-1" aria-label="Copy step 16, Plan prompt">Copy prompt</button></div>
+        <pre id="p16-1" tabindex="0">Step 16 · Reconstruct a visible exterior. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/16.md for requirements only. Inspect the relevant files and existing tests. Choose the smallest outdoor scene, image grouping and alignment criteria. Decide what is feasible on the phone and when to offer an optional Mac workflow. Explain the user-visible failure state.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build 1 · outdoor capture</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p16-2" aria-label="Copy step 16, Build 1 · outdoor capture prompt">Copy prompt</button></div>
+        <pre id="p16-2" tabindex="0">Step 16 · Reconstruct a visible exterior. First checkpoint only.
+
+Follow AGENTS.md and read docs/Status.md. Use the preceding plan. Add Exterior with a first milestone of one visible building façade or garden wall. Guide a slow, overlapping lateral pass plus oblique views. Prefer changing viewpoint over zooming or rotating in place. Prompt for coverage while still on site. Choose directions only when a safe option is available, keep an alternative from the current position and never direct someone into a road, steps or a restricted area. No GPS or always-on microphone.
+
+Build a replay for a repeated-window façade and a disconnected pass. Save calibrated overlapping views and independent reference spans. Verify a missing angle, a safe skip, partial finish and resume after interruption. Keep reconstruction in the next checkpoint. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="turn"><div class="copybar"><h3><span>Build 2 · aligned sections</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p16-3" aria-label="Copy step 16, Build 2 · aligned sections prompt">Copy prompt</button></div>
+        <pre id="p16-3" tabindex="0">Step 16 · Reconstruct a visible exterior. Second checkpoint only.
+
+Follow AGENTS.md and read docs/Status.md. Check the capture checkpoint and the available reconstruction path first. Use multi-view photos at distance. Use a measured nearby length or reliable depth as a scale constraint through shared observations, and keep a second reference for drift. Divide large capture sets into overlapping groups with checkpointed alignment. Reject weak joins. Where supported, evaluate Apple area capture as an alternative. Export the observed textured surface and disclose missing roofs or hidden sides. If runtime limits intervene, retain a useful preview and an honest optional handoff.
+
+Verify near-to-far scale transfer, a repeated-window ambiguity, loss of overlap, a partial façade, disconnected groups and cancellation. Test two adjacent sections with a held-out tie point. Report geometry success, capture duration, processing and missing portions separately. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>From a safe position, capture one visible wall on each phone class. Compare independent spans. Verify invisible faces remain unmeasured.</p></div></div></details><details id="s17" class="one" >
+    <summary><span class="num">17</span><span class="nam">Return later and improve one area<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Add a closer view to a room without shifting the rest of the model.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;08 and a validated detail capture path<br><b>Design focus</b> &nbsp;journey, fortify</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p17-1" aria-label="Copy step 17, Plan prompt">Copy prompt</button></div>
+        <pre id="p17-1" tabindex="0">Step 17 · Return later and improve one area. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/17.md for requirements only. Inspect the relevant files and existing tests. Define alignment inputs, independent checks, timeout, local storage, per-object ownership and reversible updates. Identify what to keep when alignment cannot be established.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p17-2" aria-label="Copy step 17, Build prompt">Copy prompt</button></div>
+        <pre id="p17-2" tabindex="0">Step 17 · Return later and improve one area. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Support reopening a saved scene and choosing one patch, object or adjoining room. Save the data needed for a local alignment attempt, with clear privacy and deletion controls. Try supported world-map relocalisation with a timeout. Require multiple independent checks of alignment, scale and residuals. Where necessary, let the user mark common features and preview the result before accepting.
+
+Keep a separate detail model attached to the parent transform. Accept only the selected region, retain the original revision and provide Undo. If alignment fails, preserve both projects separately with an understandable reason. Support a moved chair without moving the room. Treat an additional room as a separate unit until a verified join. Use RoomPlan structure merging only in supported, aligned sessions.
+
+Reopen a sample room, add a cabinet detail and confirm unedited wall coordinates remain unchanged. Reject a lookalike room and a wrong scale. Test timeout, double apply, interrupted write and exact undo. Re-run earlier export tests. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Rescan after an app restart in different lighting. Try moving furniture and deliberately selecting a similar-looking room. Verify no silent merge occurs.</p></div></div></details><details id="s18" class="one" >
+    <summary><span class="num">18</span><span class="nam">Audit the full experience before a beta<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Fresh chat · Review</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Decide which features can honestly be offered to testers.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;Review the current build after 17, even if some features are blocked<br><b>Design focus</b> &nbsp;evaluate, include, measure, specify</p><div class="turn"><div class="copybar"><h3><span>Review</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p18-1" aria-label="Copy step 18, Review prompt">Copy prompt</button></div>
+        <pre id="p18-1" tabindex="0">Step 18 · Audit the full experience before a beta. Review only, in a fresh chat.
+
+Follow AGENTS.md and read docs/Status.md. Use docs/Testing.md and docs/UX.md. Perform a fresh cross-feature audit. Inspect implemented files, tests and device evidence against the product and UX brief. Review Room, Object and Exterior independently on Basic and LiDAR. Verify that each produces actual inspectable geometry, can finish and reopen, and has a truthful partial outcome. Distinguish on-phone results from export-only paths. Check accessibility, movement safety, privacy, thermal behaviour, unit conversions, interrupted capture, recovery, deletion and export.
+
+Run all reproducible tests, compile the supported target configurations where possible and examine the local field-run sheet. Separate captured time from finalisation time. Prioritise wrong measurements, lost work, blocked exits, inaccessible controls, hidden network or microphone use, and claims unsupported by evidence. Explain any missing proof. Keep optional experiments out of the release decision unless enabled.
+
+Write docs/Reviews/18.md and status only. Include a per-feature matrix of ready, disable or evidence missing, reproduction steps, ranked fixes and a testable follow-up prompt for each blocker. Give a recommendation for a private beta. Do not sign, publish, submit or distribute anything. Record outstanding human checks as MANUAL. Stop here.</pre></div><div class="manual"><b>Check in person</b><p>Have a first-time user independently scan, correct, export and resume. Check VoiceOver, larger text, reduced motion and seated capture on physical phones. A pending check stays pending.</p></div></div></details></section><section><span class="eye">19–22 &nbsp; / &nbsp; PART 5</span><h2>Optional experiments</h2><p class="description">Try one extra signal at a time. Keep it only if measured results improve.</p><details id="s19" class="one" >
+    <summary><span class="num">19</span><span class="nam">Test whether echoes actually help<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Compare the same camera movement with and without sound.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;11, optional<br><b>Design focus</b> &nbsp;measure, fortify, include</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p19-1" aria-label="Copy step 19, Plan prompt">Copy prompt</button></div>
+        <pre id="p19-1" tabindex="0">Step 19 · Test whether echoes actually help. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/19.md for requirements only. Inspect the relevant files and existing tests. Check feasibility of camera plus audio, agree the comparison and stop conditions, and list routes or user states that should prevent playback. Keep this out of the shipping path.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p19-2" aria-label="Copy step 19, Build prompt">Copy prompt</button></div>
+        <pre id="p19-2" tabindex="0">Step 19 · Test whether echoes actually help. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Build a separate opt-in research path, off by default. Start with synthetic delays including an ideal collocated speaker and microphone 2 m from each of two perpendicular walls, with sound speed 343 m/s. Compare a 30 cm move along the angle bisector towards the corner with a 30 cm diagonal move that reduces one distance and increases the other equally. Expect coincident ideal returns in the first case and about 2.47 ms theoretical separation in the second. Include noise, absent returns and a cupboard parallel to a wall. Treat ambiguity as a reason to abstain.
+
+Only after a simulated test, prepare a gated device study. Explain the brief sound, obtain permission at use, require the built-in audio route, include Stop, use conservative output and never claim inaudibility. Check actual sample rate, latency, direct path and transducer offsets. Keep audio transient and local. Compare wall verification and glass versus opening separately. Use the same camera poses and the same video with audio features masked for control. Use a tape or laser as independent truth. No automatic geometry edits. Do not initiate playback while coding or in automated tests.
+
+Run paired evaluation on held-out rooms if data exists. Proposed continuation criterion for distance is at least 20% lower median absolute wall error with no worse 90th percentile, failures or meaningful added burden. Report false positives and abstentions for glass separately. Disable unsupported uses. No real-world claims from simulated success. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Test route changes, permission denial, background noise, cases, curtains, glass and hard walls on both device families. Record whether the sound is acceptable and whether users can easily decline.</p></div></div></details><details id="s20" class="one" >
+    <summary><span class="num">20</span><span class="nam">Test a separate lighting pass<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">See whether controlled light adds usable surface detail.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;14, optional<br><b>Design focus</b> &nbsp;measure, include</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p20-1" aria-label="Copy step 20, Plan prompt">Copy prompt</button></div>
+        <pre id="p20-1" tabindex="0">Step 20 · Test a separate lighting pass. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/20.md for requirements only. Inspect the relevant files and existing tests. Separate geometry estimation from texture. Define paired capture conditions, compatibility, user comfort and a falsifiable improvement over an extra ordinary photograph.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p20-2" aria-label="Copy step 20, Build prompt">Copy prompt</button></div>
+        <pre id="p20-2" tabindex="0">Step 20 · Test a separate lighting pass. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Prototype an opt-in detail pass for a stationary, close, matte subject with weak texture. Keep ordinary diffuse-light images as the main reconstruction set. Only where supported, collect paired flash and no-flash observations with controlled exposure and geometry. Treat flash changes as a separate refinement experiment. Give an explicit warning and a no-flash exit. No repeated strobing or surprise illumination.
+
+Start with the same evaluation target and positions. Register the extra images, reject motion, saturated highlights and unreliable matches, then compare a small patch of relief with a held-out reference. Keep all original measurements untouched. Separately document whether a front TrueDepth pass is viable for this subject, including alignment and how to guide someone with the display facing the object. Never assume simultaneous camera access.
+
+Test absent flash, denial, camera switching, glare and misregistration. Report any increase in error, added seconds and energy. Retain extra detail only as a separately reversible preview until measured benefit exists. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>Compare a plain textured relief, a reflective object and the same specimen under diffuse light. Confirm cancelling the experiment cannot corrupt the normal model.</p></div></div></details><details id="s21" class="one" >
+    <summary><span class="num">21</span><span class="nam">Benchmark local AI against simple rules<span class="sub">GPT-6.3 Astra · Medium &nbsp; / &nbsp; Plan then build</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Spend battery and engineering effort only where local inference improves the scan.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;11, 13, optional<br><b>Design focus</b> &nbsp;measure, evaluate</p><p class="aside">Send one message at a time. Read the plan before switching to Default. Check each build before continuing.</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p21-1" aria-label="Copy step 21, Plan prompt">Copy prompt</button></div>
+        <pre id="p21-1" tabindex="0">Step 21 · Benchmark local AI against simple rules. Plan only.
+
+Follow AGENTS.md and read docs/Status.md. Read prompts/21.md for requirements only. Inspect the relevant files and existing tests. Name the failure a model might fix, the lowest-complexity alternative, the comparison protocol and what would make you reject it.
+
+Return a short plan with the proposed changes, main failure mode, relevant SDK or capability checks, a small reproducible test and the phone trial that remains. Keep the scope inside this step. Make no changes and wait.</pre></div><div class="turn"><div class="copybar"><h3><span>Build</span><small>Default mode</small></h3>
+        <button type="button" data-copy="p21-2" aria-label="Copy step 21, Build prompt">Copy prompt</button></div>
+        <pre id="p21-2" tabindex="0">Step 21 · Benchmark local AI against simple rules. Implement this step using the preceding plan.
+
+Follow AGENTS.md and read docs/Status.md. Use the relevant parts of docs/UX.md. Compare the deterministic Basic path with one optional on-device visual model for a specific weakness, such as finding a low-texture boundary. Start with a native Vision baseline or a small, licensed Core ML candidate justified by evidence. Review redistribution terms, download size, memory, latency and supported devices before adding any weights. No runtime network calls, paid tokens or dynamic model downloads.
+
+Run inference on chosen keyframes only. Align relative depth with tracked observations, reject inconsistent output and isolate inferred surfaces from measured scale. Re-run the same inputs with the model disabled. Keep the full non-ML flow functional when a model is unavailable or the phone is hot.
+
+Report task-level benefit, held-out error, failure rate, latency, memory, heat and app size. Test an unavailable model, no features, misleading geometry and offline use. Keep it off when the evidence is inconclusive. Run the relevant checks, update docs/Status.md with evidence and missing MANUAL tests, then stop. Do not start another step.</pre></div><div class="manual"><b>Check in person</b><p>On a non-LiDAR iPhone compare completion time and actual corrections across the same rooms. Test an older phone separately.</p></div></div></details><details id="s22" class="one" >
+    <summary><span class="num">22</span><span class="nam">Explore external radio sensing separately<span class="sub">GPT-6.2 Sol · Medium &nbsp; / &nbsp; Plan only</span></span><span aria-hidden="true" class="arrow">+</span></summary>
+    <div class="inner"><p class="aim">Decide whether extra equipment solves a problem the phone cannot.</p>
+    <p class="fine"><b>Prior work</b> &nbsp;Optional research only<br><b>Design focus</b> &nbsp;investigate, strategize</p><div class="turn"><div class="copybar"><h3><span>Plan</span><small>Plan mode</small></h3>
+        <button type="button" data-copy="p22-1" aria-label="Copy step 22, Plan prompt">Copy prompt</button></div>
+        <pre id="p22-1" tabindex="0">Step 22 · Explore external radio sensing separately. Read-only. Make no changes.
+
+Follow AGENTS.md and read docs/Status.md. Read docs/Sources.md for the starting references. Research only. Check current public Apple APIs and primary research before promising Wi-Fi, ultra-wideband or millimetre-wave sensing. Separate signal change detection, distance to a cooperating accessory and actual surface imaging. Evaluate a small authorised setup in a controlled room on owned hardware. Compare an external channel-state sensor, a second audio device and a dedicated radar against the camera baseline.
+
+Produce a concise tradeoff table covering equipment, calibration, participant consent, privacy, cost drivers, which real geometric question can be answered and why the result might fail. Scope the first trial to a known object introduced into a controlled scene. No procurement, installations, private APIs, network traffic capture or app changes.
+
+Return an evidence-backed go or no-go decision. Label all inferences and unknowns and keep the software-only app independent of this research. Stop after answering.</pre></div><div class="manual"><b>Check in person</b><p>A hardware study needs a separate decision after seeing its costs and expected benefit.</p></div></div></details></section>
+</main>
+<footer>
+<b>Reference sheets</b>
+<p><a href="docs/Product.md">Product</a> &nbsp; · &nbsp; <a href="docs/UX.md">Design decisions</a> &nbsp; · &nbsp; <a href="docs/Guidance.md">Viewpoint logic</a> &nbsp; · &nbsp; <a href="docs/Testing.md">How to test</a> &nbsp; · &nbsp; <a href="docs/Field-runs.csv">Field sheet</a> &nbsp; · &nbsp; <a href="docs/Sources.md">Sources</a></p>
+<p>This guide runs locally. It copies text only when you ask. Keep evidence in the project’s status file. Choosing a step here does not perform it or mark it complete.</p>
+</footer>
+<div id="feedback" role="status" aria-live="polite"></div>
+<script>
+const jump=document.getElementById('jump');
+function show(id){
+ if(!/^s[0-9]{2}$/.test(id))return;
+ const step=document.getElementById(id);
+ if(!step)return;
+ step.open=true;
+ jump.value=id;
+ step.querySelector('summary').focus({preventScroll:true});
+ step.scrollIntoView({block:'start'});
+}
+jump.addEventListener('change',()=>show(jump.value));
+if(location.hash)show(location.hash.slice(1));
+const statusBox=document.getElementById('feedback');
+let timer;
+function announce(message){
+ clearTimeout(timer);statusBox.textContent=message;
+ timer=setTimeout(()=>statusBox.textContent='',3400);
+}
+for(const button of document.querySelectorAll('[data-copy]')){
+ button.addEventListener('click',async()=>{
+   const block=document.getElementById(button.dataset.copy);
+   const caption='Step '+block.id.slice(1,3)+' prompt copied';
+   try{
+     await navigator.clipboard.writeText(block.textContent);
+     announce(caption);
+   }catch(error){
+     const selection=window.getSelection();
+     const range=document.createRange();
+     range.selectNodeContents(block);
+     selection.removeAllRanges();selection.addRange(range);
+     try{
+       if(typeof document.execCommand==='function'&&document.execCommand('copy')){
+         announce(caption);return;
+       }
+     }catch(failure){
+       announce('Text selected. Press ⌘C or Ctrl+C to copy.');return;
+     }
+     announce('Text selected. Press ⌘C or Ctrl+C to copy.');
+   }
+ });
+}
+</script>
+</body>
+</html>
